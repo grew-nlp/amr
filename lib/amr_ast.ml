@@ -17,18 +17,21 @@ module Ast = struct
   type t = {
     sent_id: string option;
     meta: (string * string) list;
-    graph: node;
+    graph: node option;
     penman: string option;
   }
 
   let to_ids t =
+    match t.graph with
+    | None -> String_set.empty
+    | Some g -> 
     let rec loop node =
       List.fold_left
         (fun acc (_,value) -> match value with
            | Node n -> String_set.union (loop n) acc
            | _ -> acc
         ) (String_set.singleton node.id) node.next in
-    loop t.graph
+    loop g
 
   let to_json ?(unfold=false) t : Yojson.Basic.t =
     let cpt = ref 0 in
@@ -56,7 +59,9 @@ module Ast = struct
              | Ref r -> ((label,`String r)::acc_node, acc2_nodes, acc2_edges)
           ) ([("concept", `String node.concept)], acc_nodes, acc_edges) node.next in
       ((node.id, `Assoc json_node)::new_nodes, new_edges) in
-    let (nodes, edges) = loop ([],[]) t.graph in
+    let (nodes, edges) = match t.graph with
+    | None -> ([],[])
+    | Some g -> loop ([],[]) g in
 
     let meta =
       (List.map (fun (k,v) -> (k, `String v)) t.meta)
@@ -83,6 +88,8 @@ module Ast = struct
     | Data s -> Printf.printf "\"%s\"" s
     | Ref s -> Printf.printf " %s" s
 
-  let print t = print_node t.graph
+  let print t = match t.graph with
+    | None -> ()
+    | Some g -> print_node g
 end
 

@@ -13,7 +13,7 @@ module Ast: sig
   type t = {
     sent_id: string option;
     meta: (string * string) list;
-    graph: node;
+    graph: node option;
     penman: string option;
   }
 

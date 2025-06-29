@@ -7,12 +7,13 @@
 %token <string> DATA
 %token LPAREN RPAREN SLASH MINUS PLUS EOF
 
-%start <Amr_ast.Ast.node> amr
+%start <Amr_ast.Ast.node option> amr
 
 %%
 
 amr:
-  | a = node EOF { a }
+  | a = node EOF { Some a }
+  | LPAREN RPAREN EOF { None }
 
 node:
   | LPAREN i = IDENT SLASH c = value s = list(daughter) RPAREN    { {Ast.id = i; concept= c; next = s} }

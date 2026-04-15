@@ -3,3 +3,4 @@ DATADIR
 LOCAL
 test/AMR
 .vscode
+.DS_Store

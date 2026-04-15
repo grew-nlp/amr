@@ -38,6 +38,9 @@ and string buf =
   let buffer = Buffer.create 10 in
   let rec read_string buf =
     match%sedlex buf with
+    | eof -> 
+        let position = fst @@ Sedlexing.lexing_positions buf in
+        raise @@ LexError (position, "Unterminated string")
     | {|\"|} ->
       Buffer.add_char buffer '"';
       read_string buf

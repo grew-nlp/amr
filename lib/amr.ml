@@ -68,14 +68,14 @@ module Amr_corpus = struct
       | [] -> () (* get rid of part without any metadata (first lines with info for the whole file) *)
       | _ ->
         incr counter;
-        let sent_id = match List.assoc_opt "# ::id" !current_meta with
+        let sent_id = match List.assoc_opt "::id" !current_meta with
           | Some id -> id
           | None -> sprintf "__%05d" !counter in
         let penman = Buffer.contents buff in
         let meta =
           !current_meta
-          |> (List.remove_assoc "# ::id" )
-          |> (List.map (function ("# ::snt",t) -> ("text",t) | (k,v) -> (String.sub k 2 ((String.length k) -2),v))) in
+          |> (List.remove_assoc "::id" )
+          |> (List.map (function ("::snt",t) -> ("text",t) | (k,v) -> (String.sub k 2 ((String.length k) -2),v))) in
         stack := (sent_id, Amr.parse_aux ?delta:!delta ~sent_id ~meta penman) :: !stack;
         Buffer.clear buff;
         current_meta := [] in
@@ -93,7 +93,7 @@ module Amr_corpus = struct
         match line with
         | "" -> push (); delta := None
         | s when s.[0] = '#' ->
-          let items = Str.full_split (Str.regexp "^# ::[-a-z]+") s in
+          let items = Str.full_split (Str.regexp "::[-a-z]+") s |> List.tl in
           push_items items
         | s ->
           if !delta=None then delta := Some (line_num - 1);

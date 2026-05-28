@@ -25,7 +25,7 @@ let rec token buf =
   | ')' -> RPAREN
   | '/' -> SLASH
   | numeral -> DATA (Sedlexing.Utf8.lexeme buf)
-  | Plus ("_" | "-" | "." | tr8876_ident_char | digit) -> IDENT (Sedlexing.Utf8.lexeme buf)
+  | Plus ("_" | "-" | "." | "'" | alphabetic | ascii_hex_digit | hex_digit | id_continue | id_start | lowercase | math | other_alphabetic | other_lowercase | other_math | other_uppercase | uppercase | xid_continue | xid_start | digit) -> IDENT (Sedlexing.Utf8.lexeme buf)
   | ':', Plus (letter | digit | '-'), Opt ('(', Star (letter | digit |'_'), ')') -> LABEL (Sedlexing.Utf8.lexeme buf |> clean_label)
   | eof -> EOF
   | _ ->

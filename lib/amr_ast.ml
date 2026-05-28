@@ -57,7 +57,7 @@ module Ast = struct
                 let edge = `Assoc [("src", `String node.id); ("label", `String label); ("tar", `String r)] in
                (acc_node, acc2_nodes, edge :: acc2_edges)
              | Ref r -> ((label,`String r)::acc_node, acc2_nodes, acc2_edges)
-          ) ([("concept", `String node.concept)], acc_nodes, acc_edges) node.next in
+          ) ([("id", `String node.id); ("concept", `String node.concept)], acc_nodes, acc_edges) node.next in
       ((node.id, `Assoc json_node)::new_nodes, new_edges) in
     let (nodes, edges) = match t.graph with
     | None -> ([],[])

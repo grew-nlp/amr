@@ -5,7 +5,7 @@ exception LexError of Lexing.position * string
 let digit = [%sedlex.regexp? '0'..'9']
 let letter = [%sedlex.regexp? 'a' .. 'z' | 'A' .. 'Z']
 let newline = [%sedlex.regexp? '\r' | '\n' | "\r\n"]
-let numeral = [%sedlex.regexp? Opt ('-'), Plus digit, Opt( ('.' | ':'), Plus digit) ] (* ':' is used in time like 16:30 *)
+let numeral = [%sedlex.regexp? Opt ('-'), Plus digit, Opt( ('.' | ':' | ','), Plus digit) ] (* ':' is used in time like 16:30 *)
 
 let clean_label = function
   | "" -> "" 
